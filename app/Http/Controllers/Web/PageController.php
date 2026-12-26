@@ -48,12 +48,6 @@ class PageController extends Controller
             abort_unless(config("treatments.{$serviceType}.{$categorySlug}"), 404);
             return Inertia::render('services/serviceCategoryItem', compact('serviceType', 'categorySlug'));
         }
-        else if($serviceType === 'naturopata'){
-            abort_unless(config("treatments.{$serviceType}.{$categorySlug}"), 404);
-            $itemSlug = $categorySlug;
-            $images = GalleryPhoto::where('service', $itemSlug)->get();
-            return Inertia::render('services/serviceDetail', compact('serviceType', 'itemSlug', 'images'));
-        }
 
         abort(404);
     }
@@ -87,6 +81,8 @@ class PageController extends Controller
         return Inertia::render('about/aboutUs');
     }
     public function aboutUsPerson(string $person){
+        abort_unless(in_array($person, ['monika-juczynska', 'magdalena-dziewanowska'], true), 404);
+
         return Inertia::render('about/aboutUsPerson', compact('person'));
     }
     public function storeComingSoon(){

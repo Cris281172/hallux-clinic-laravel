@@ -16,43 +16,35 @@ const ServiceDetail = ({ serviceType, categorySlug, itemSlug, images }) => {
     const accepted = typeof window !== 'undefined' ? localStorage.getItem('galleryWarningAccepted') : false;
     const { props } = usePage();
     const [showGallery, setShowGallery] = useState(accepted ? accepted : false);
-    let serviceData;
-
-    if (serviceType === 'podolog') {
-        serviceData = props.treatments[serviceType][categorySlug].services[itemSlug];
-    } else if (serviceType === 'naturopata') {
-        serviceData = props.treatments[serviceType][itemSlug];
-    }
+    const serviceData = props.treatments[serviceType]?.[categorySlug]?.services?.[itemSlug];
 
     if (!serviceData) {
         return <NotFound />;
     }
 
-    const relativeUrl = serviceType === 'podolog' ? `/uslugi/${serviceType}/${categorySlug}/${itemSlug}` : `/uslugi/${serviceType}/${itemSlug}`;
+    const relativeUrl = `/uslugi/${serviceType}/${categorySlug}/${itemSlug}`;
     const breadcrumbs = [
         { '@type': 'ListItem', position: 1, name: 'Strona główna', item: 'https://hallux.clinic/' },
         { '@type': 'ListItem', position: 2, name: 'Usługi', item: 'https://hallux.clinic/uslugi' },
         {
             '@type': 'ListItem',
             position: 3,
-            name: serviceType === 'podolog' ? 'Podologia' : 'Naturopatia',
+            name: 'Podologia',
             item: `https://hallux.clinic/uslugi/${serviceType}`,
         },
-    ];
-    if (serviceType === 'podolog') {
-        breadcrumbs.push({
+        {
             '@type': 'ListItem',
             position: 4,
             name: props.treatments[serviceType][categorySlug].title,
             item: `https://hallux.clinic/uslugi/${serviceType}/${categorySlug}`,
-        });
-    }
-    breadcrumbs.push({
-        '@type': 'ListItem',
-        position: breadcrumbs.length + 1,
-        name: serviceData.title,
-        item: `https://hallux.clinic${relativeUrl}`,
-    });
+        },
+        {
+            '@type': 'ListItem',
+            position: 5,
+            name: serviceData.title,
+            item: `https://hallux.clinic${relativeUrl}`,
+        },
+    ];
     const structuredData = [
         {
             '@type': 'Service',
@@ -80,7 +72,7 @@ const ServiceDetail = ({ serviceType, categorySlug, itemSlug, images }) => {
                     <div className="flex flex-col gap-10 lg:flex-row">
                         {images.length !== 0 && (
                             <div className="order-2 lg:order-1 lg:w-5/12 xl:w-4/12">
-                                {serviceType === 'podolog' && !showGallery ? (
+                                {!showGallery ? (
                                     <div className="relative aspect-square rounded-2xl border border-gray-200 bg-gray-50 text-center">
                                         <div className={'absolute top-1/2 left-0 mx-5 -translate-y-1/2'}>
                                             <h3 className="text-dark-plum mb-4 text-lg font-semibold">Ostrzeżenie o treści wrażliwej</h3>
@@ -120,11 +112,9 @@ const ServiceDetail = ({ serviceType, categorySlug, itemSlug, images }) => {
                         )}
 
                         <div className={`${images.length !== 0 ? 'lg:w-7/12 xl:w-8/12' : 'w-full'} order-1 lg:order-2`}>
-                            {serviceType !== 'naturopata' && (
-                                <Link href={route('price-list')} className="text-md mb-2 block font-bold underline">
-                                    Zobacz cennik
-                                </Link>
-                            )}
+                            <Link href={route('price-list')} className="text-md mb-2 block font-bold underline">
+                                Zobacz cennik
+                            </Link>
 
                             <div className="service-desc prose prose-lg max-w-none text-gray-800">
                                 <div dangerouslySetInnerHTML={{ __html: serviceData.desc }} />

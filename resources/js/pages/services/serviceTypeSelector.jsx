@@ -1,5 +1,4 @@
 import headerBackground from '../../assets/images/header.webp';
-import naturopathyMainImage from '../../assets/images/treatments/naturopathy/main.webp';
 import podiatryMainImage from '../../assets/images/treatments/podiatry/main.webp';
 import SEO from '../../components/page/SEO.jsx';
 import SubpageHeader from '../../components/subpage-header.jsx';
@@ -21,11 +20,6 @@ const ServiceTypeSelector = () => {
             text: 'Podolog',
             url: route('service-category', 'podolog'),
             image: podiatryMainImage,
-        },
-        {
-            text: 'Naturopata',
-            url: route('service-category', 'naturopata'),
-            image: naturopathyMainImage,
         },
     ];
 

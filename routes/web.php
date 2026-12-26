@@ -61,6 +61,7 @@ Route::get('/galeria/{type}', [PageController::class, 'gallery'])->name('gallery
 Route::get('/kontakt', [PageController::class, 'contact'])->name('contact');
 Route::get('/o-nas', [PageController::class, 'aboutUs'])->name('about-us');
 Route::permanentRedirect('/o-mnie', '/o-nas');
+Route::permanentRedirect('/o-nas/krzysztof-juczynski-senior', '/o-nas');
 Route::get('/o-nas/{person}', [PageController::class, 'aboutUsPerson'])->name('about-us.person');
 Route::get('/faq', [PageController::class, 'faq'])->name('faq');
 Route::get('/kontakt/{status}', [PageController::class, 'contactStatus'])->name('contact-status');
@@ -92,6 +93,7 @@ Route::get('/uslugi/{legacyCategory}', function (string $legacyCategory) {
 Route::get('/uslugi/{legacyCategory}/{legacyService}', function (string $legacyCategory, string $legacyService) {
     return redirect("/uslugi/podolog/{$legacyCategory}/{$legacyService}", 301);
 })->whereIn('legacyCategory', $legacyPodiatryCategories);
+Route::permanentRedirect('/uslugi/naturopata/{path?}', '/uslugi')->where('path', '.*');
 Route::group(['prefix' => 'uslugi'], function () {
     Route::get('/', [PageController::class, 'serviceTypeSelector'])->name('service-type-selector');
     Route::get('/{serviceType}', [PageController::class, 'serviceCategory'])->name('service-category');

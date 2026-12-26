@@ -1,7 +1,3 @@
-import naturopathyTreatment1Image from '../../assets/images/treatments/naturopathy/treatment1.webp';
-import naturopathyTreatment2Image from '../../assets/images/treatments/naturopathy/treatment2.webp';
-import naturopathyTreatment3Image from '../../assets/images/treatments/naturopathy/treatment3.webp';
-import naturopathyTreatment4Image from '../../assets/images/treatments/naturopathy/treatment4.webp';
 import podiatryTreatment1Image from '../../assets/images/treatments/podiatry/treatment1.webp';
 import podiatryTreatment2Image from '../../assets/images/treatments/podiatry/treatment2.webp';
 import podiatryTreatment3Image from '../../assets/images/treatments/podiatry/treatment3.webp';
@@ -57,38 +53,6 @@ const ServiceCategoryList = ({ serviceType }) => {
                     text: 'zabiegi uzupełniające',
                     url: route('service-item', { serviceType: 'podolog', categorySlug: 'zabiegi-uzupelniajace' }),
                     image: podiatryTreatment6Image,
-                },
-            ],
-        },
-        {
-            id: 'naturopata',
-            title: 'Medycyna Naturalna',
-            text: 'Odkryj holistyczne podejście do zdrowia i równowagi organizmu. Zarezerwuj wizytę już dziś!',
-            seo: {
-                title: 'Medycyna Naturalna',
-                description: 'Odkryj holistyczne podejście do zdrowia i równowagi organizmu. Zarezerwuj wizytę już dziś!',
-                url: '/uslugi/naturopata',
-            },
-            tileItems: [
-                {
-                    text: 'Dźwiękoterapia',
-                    url: route('service-item', { serviceType: 'naturopata', categorySlug: 'dzwiekoterapia' }),
-                    image: naturopathyTreatment3Image,
-                },
-                {
-                    text: 'Refleksologia stóp',
-                    url: route('service-item', { serviceType: 'naturopata', categorySlug: 'refleksologia-stop' }),
-                    image: naturopathyTreatment2Image,
-                },
-                {
-                    text: 'Bańki ogniowe',
-                    url: route('service-item', { serviceType: 'naturopata', categorySlug: 'banki-ogniowe' }),
-                    image: naturopathyTreatment4Image,
-                },
-                {
-                    text: 'Konchowanie (lejowanie)',
-                    url: route('service-item', { serviceType: 'naturopata', categorySlug: 'konchowanie' }),
-                    image: naturopathyTreatment1Image,
                 },
             ],
         },

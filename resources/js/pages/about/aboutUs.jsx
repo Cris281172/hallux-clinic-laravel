@@ -1,6 +1,5 @@
 import { Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
-import krzysztofJuczynskiSenior from '../../assets/images/about-us/team/krzysztof-juczynski-senior.webp';
 import annaImage from '../../assets/images/cooperation/anna.jpg';
 import jakubImage from '../../assets/images/cooperation/jakub.jpg';
 import katarzynaImage from '../../assets/images/cooperation/katarzyna.webp';
@@ -61,13 +60,6 @@ const AboutUs = () => {
             image: magdaPhoto,
             desc: 'Dyplomowany kosmetolog-podolog. Łączy precyzję z holistycznym podejściem do każdego problemu.',
             key: 'magdalena-dziewanowska',
-        },
-        {
-            name: 'Krzysztof Juczyński (Senior)',
-            role: 'Naturopata',
-            image: krzysztofJuczynskiSenior,
-            desc: 'Doświadczony naturopata i instruktor jogi, łączący podejście fizyczne, psychiczne i duchowe. Specjalizuje się w terapii naturalnej, refleksologii, bioenergoterapii oraz metodach wspierających dobrostan i równowagę.',
-            key: 'krzysztof-juczynski-senior',
         },
     ];
 

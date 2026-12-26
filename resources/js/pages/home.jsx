@@ -1,7 +1,6 @@
 import ContactSection from '../components/homepage/contact-section.jsx';
 import FaqSection from '../components/homepage/faq-section.jsx';
 import HeroSection from '../components/homepage/hero-section.jsx';
-import NaturopathySection from '../components/homepage/naturopathy-section.jsx';
 import OfficeSection from '../components/homepage/office-section.jsx';
 import PricingSection from '../components/homepage/pricing-section.jsx';
 import ReviewsSection from '../components/homepage/reviews-section.jsx';
@@ -62,7 +61,6 @@ export default function Home() {
                 <TreatmentSection />
                 <PricingSection />
                 <TeamSection />
-                <NaturopathySection />
                 <OfficeSection />
                 <WhyUsSection />
                 <ContactSection />

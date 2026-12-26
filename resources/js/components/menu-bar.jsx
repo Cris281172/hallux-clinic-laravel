@@ -56,28 +56,6 @@ const MenuBar = () => {
                         },
                     ],
                 },
-                {
-                    title: 'Usługi natorupatyczne',
-                    titleLink: route('service-category', 'naturopata'),
-                    items: [
-                        {
-                            name: 'Dźwiękoterapia',
-                            url: route('service-item', { serviceType: 'naturopata', categorySlug: 'dzwiekoterapia' }),
-                        },
-                        {
-                            name: 'Refleksologia stóp',
-                            url: route('service-item', { serviceType: 'naturopata', categorySlug: 'refleksologia-stop' }),
-                        },
-                        {
-                            name: 'Bańki ogniowe',
-                            url: route('service-item', { serviceType: 'naturopata', categorySlug: 'banki-ogniowe' }),
-                        },
-                        {
-                            name: 'Konchowanie (lejowanie)',
-                            url: route('service-item', { serviceType: 'naturopata', categorySlug: 'konchowanie' }),
-                        },
-                    ],
-                },
             ],
             // serviceType}/{categorySlug}/{itemSlug
         },
@@ -92,11 +70,6 @@ const MenuBar = () => {
             //         name: 'Monika Juczyńska',
             //         url: route('about-us.person', { person: 'monika-juczynska' }),
             //     },
-            //     // {
-            //     //     id: 'krzysztof-juczynski-senior',
-            //     //     name: 'Krzysztof Juczyński (Senior)',
-            //     //     url: route('about-us.person', { person: 'krzysztof-juczynski-senior' }),
-            //     // },
             //     // {
             //     //     id: 'krzysztof-juczynski-junior',
             //     //     name: 'Krzysztof Juczyński (Junior)',
@@ -231,7 +204,7 @@ const MenuBar = () => {
 
                                             {menuItem.children && (
                                                 <HoverCardContent className="w-full bg-gray-100 px-6 text-black">
-                                                    <div className={'grid grid-cols-2 gap-5'}>
+                                                    <div className={'grid grid-cols-1 gap-5'}>
                                                         {menuItem.children.map((childrenItem, index) => (
                                                             <div className={'flex flex-col'} key={index}>
                                                                 <Link
